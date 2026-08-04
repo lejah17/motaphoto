@@ -1,0 +1,75 @@
+/*
+Theme Name: MotaPhoto
+Theme URI: https://motaphoto.com
+Author: Léna Jacquin
+Description: Thème sur mesure pour la photographe Nathalie Mota
+Version: 1.0.0
+Text Domain: motaphoto
+*/
+
+/* --- Reset CSS & Base Styles --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Space Mono', monospace;
+    color: #000000;
+}
+
+h1 {
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-style: italic;
+    font-size: 96px;
+    line-height: 100%;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: #000000;
+}
+
+h2 {
+    font-family: 'Space Mono', monospace;
+    font-weight: 400;
+    font-style: italic;
+    font-size: 66px;
+    line-height: 58px;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    color: #000000;
+}
+
+h3 {
+    font-family: 'Space Mono', monospace;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 18px;
+    line-height: 100%;
+    letter-spacing: 0.1em; 
+    text-transform: uppercase;
+    color: #000000;
+}
+
+/* Descriptions des photos */
+.photo-description {
+    font-family: 'Space Mono', monospace;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0.1em; 
+    text-transform: uppercase;
+    color: #000000;
+}
+
+p {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+    font-style: normal;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0;
+    color: #000000;
+}
