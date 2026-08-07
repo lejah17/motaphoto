@@ -16,7 +16,7 @@ Text Domain: motaphoto
 
 body {
     font-family: 'Space Mono', monospace;
-    color: #000000;
+    color: black;
 }
 
 h1 {
@@ -27,7 +27,7 @@ h1 {
     line-height: 100%;
     letter-spacing: 0;
     text-transform: uppercase;
-    color: #000000;
+    color: black;
 }
 
 h2 {
@@ -38,7 +38,7 @@ h2 {
     line-height: 58px;
     letter-spacing: 0;
     text-transform: uppercase;
-    color: #000000;
+    color: black;
 }
 
 h3 {
@@ -49,7 +49,7 @@ h3 {
     line-height: 100%;
     letter-spacing: 0.1em; 
     text-transform: uppercase;
-    color: #000000;
+    color: black;
 }
 
 /* Descriptions des photos */
@@ -61,7 +61,7 @@ h3 {
     line-height: 100%;
     letter-spacing: 0.1em; 
     text-transform: uppercase;
-    color: #000000;
+    color: black;
 }
 
 p {
@@ -71,7 +71,7 @@ p {
     font-size: 14px;
     line-height: 100%;
     letter-spacing: 0;
-    color: #000000;
+    color: black;
 }
 
 /* HEADER */
@@ -79,7 +79,7 @@ p {
 .site-header {
     width: 100%;
     height: 80px;
-    background-color: #FFFFFF;
+    background-color: white;
     box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.09);
     position: sticky;
     top: 0;
@@ -87,17 +87,17 @@ p {
 }
 
 .header-container {
-    max-width: 1440px;
+    max-width: 100%;
     margin: 0 auto;
     height: 100%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 145px; /* Ajuster selon la marge Figma */
+    padding: 0 146px; 
 }
 
 .site-logo img {
-    height: 14px; /* Ajuster selon la taille du logo sur Figma */
+    height: 14px; 
     width: auto;
     display: block;
 }
@@ -116,9 +116,9 @@ p {
     font-size: 16px;
     font-style: normal;
     font-weight: 400;
-    text-transform: uppercase;
+
     text-decoration: none;
-    color: #000000;
+    color: black;
     transition: font-weight 0.2s ease;
 }
 
@@ -132,12 +132,12 @@ p {
 .site-footer {
     width: 100%;
     height: 60px;
-    border-top: 1px solid #000000;
+    border-top: 1px solid black;
     margin-top: auto;
 }
 
 .footer-container {
-    max-width: 1440px;
+    max-width: 100%;
     margin: 0 auto;
     height: 100%;
     display: flex;
@@ -148,7 +148,7 @@ p {
 .footer-menu {
     display: flex;
     list-style: none;
-    gap: 80px;
+    gap: 86px;
     margin: 0;
     padding: 0;
 }
@@ -156,11 +156,91 @@ p {
 .footer-menu li a {
     font-family: 'Space Mono', monospace;
     font-size: 16px;
-    text-transform: uppercase;
     text-decoration: none;
-    color: #000000;
+    color: black;
 }
 
 .footer-menu li a:hover {
     font-weight: 700;
+}
+
+/* MODALE DE CONTACT */
+
+/* Arrière-plan sombre */
+.modal-overlay {
+    display: none; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Boîte de la modale */
+.modal-content {
+    background-color: white;
+    width: 100%;
+    max-width: 600px;
+    border: 5px solid black;
+    padding: 0;
+    position: relative;
+    margin-top: 25px;
+}
+
+/* Image d'en-tête de la modale */
+.modal-header img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 46px;
+    padding-top: 18px;
+}
+
+/* Boîte du formulaire */
+.modal-body {
+    display: flex;
+    justify-content: center;
+}
+
+.modal-body .wpcf7-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px; 
+    width: 100%;
+    max-width: 263px; 
+}
+
+/* Labels */
+.modal-body .wpcf7-form label {
+    font-size: 12px;
+}
+
+/* Champs de saisie */
+.modal-body input[type="text"],
+.modal-body input[type="email"],
+.modal-body textarea {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #D8D8D8;
+    border-radius: 8px; 
+}
+
+/* Bouton */
+.modal-body input[type="submit"] {
+    background-color: #D8D8D8; 
+    color: #000000;
+    border: none;
+    border-radius: 2px; 
+    padding: 12px 0;
+    width: 100%;
+    cursor: pointer;
+}
+
+.modal-body input[type="submit"]:hover {
+    background-color: #000000;
+    color: #FFFFFF;
 }
