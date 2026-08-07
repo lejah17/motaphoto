@@ -14,6 +14,10 @@ Text Domain: motaphoto
     padding: 0;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'Space Mono', monospace;
     color: black;
@@ -116,10 +120,9 @@ p {
     font-size: 16px;
     font-style: normal;
     font-weight: 400;
-
     text-decoration: none;
     color: black;
-    transition: font-weight 0.2s ease;
+    transition: font-weight 0.2s ease, color 0.3s ease;
 }
 
 .nav-menu li a:hover {
@@ -168,16 +171,30 @@ p {
 
 /* Arrière-plan sombre */
 .modal-overlay {
-    display: none; 
+    display: flex; 
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: rgba(0, 0, 0, 0.8);
     z-index: 9999;
     justify-content: center;
     align-items: center;
+    overflow-y: auto;  /* ajoute un scroll si le contenu déborde */
+
+    /* gestion de la transition */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+/* état affiché de la modale */
+.modal-overlay.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
 }
 
 /* Boîte de la modale */
@@ -189,6 +206,17 @@ p {
     padding: 0;
     position: relative;
     margin-top: 25px;
+    overflow-y: auto;
+    overflow-x: hidden; 
+
+    /* effet d'élévation + zoom léger */
+    transform: translateY(30px) scale(0.95);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* position finale lors de l'ouverture */
+.modal-overlay.open .modal-content {
+    transform: translateY(0) scale(1);
 }
 
 /* Image d'en-tête de la modale */
@@ -238,9 +266,16 @@ p {
     padding: 12px 0;
     width: 100%;
     cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .modal-body input[type="submit"]:hover {
     background-color: #000000;
     color: #FFFFFF;
+    transform: translateY(-2px); /* légère élévation */
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.modal-body input[type="submit"]:active {
+    transform: translateY(0); /* effet d'enfoncement au clic */
 }
