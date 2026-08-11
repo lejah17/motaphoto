@@ -56,18 +56,6 @@ h3 {
     color: black;
 }
 
-/* Descriptions des photos */
-.photo-description {
-    font-family: 'Space Mono', monospace;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 14px;
-    line-height: 100%;
-    letter-spacing: 0.1em; 
-    text-transform: uppercase;
-    color: black;
-}
-
 p {
     font-family: 'Poppins', sans-serif;
     font-weight: 300;
@@ -129,6 +117,11 @@ p {
     font-weight: 700;
 }
 
+/* Style de la page active sur le menu principal */
+.nav-menu li a[aria-current="page"] {
+    font-weight: 700;
+}
+
 
 /* FOOTER */
 
@@ -167,6 +160,7 @@ p {
     font-weight: 700;
 }
 
+
 /* MODALE DE CONTACT */
 
 /* Arrière-plan sombre */
@@ -197,7 +191,7 @@ p {
     pointer-events: auto;
 }
 
-/* Boîte de la modale */
+/* boîte de la modale */
 .modal-content {
     background-color: white;
     width: 100%;
@@ -219,7 +213,7 @@ p {
     transform: translateY(0) scale(1);
 }
 
-/* Image d'en-tête de la modale */
+/* image d'en-tête de la modale */
 .modal-header img {
     width: 100%;
     height: auto;
@@ -228,7 +222,7 @@ p {
     padding-top: 18px;
 }
 
-/* Boîte du formulaire */
+/* boîte du formulaire */
 .modal-body {
     display: flex;
     justify-content: center;
@@ -242,12 +236,12 @@ p {
     max-width: 263px; 
 }
 
-/* Labels */
+/* labels */
 .modal-body .wpcf7-form label {
     font-size: 12px;
 }
 
-/* Champs de saisie */
+/* champs de saisie */
 .modal-body input[type="text"],
 .modal-body input[type="email"],
 .modal-body textarea {
@@ -257,7 +251,7 @@ p {
     border-radius: 8px; 
 }
 
-/* Bouton */
+/* bouton */
 .modal-body input[type="submit"] {
     background-color: #D8D8D8; 
     color: #000000;
@@ -278,4 +272,152 @@ p {
 
 .modal-body input[type="submit"]:active {
     transform: translateY(0); /* effet d'enfoncement au clic */
+}
+
+
+/* SINGLE PHOTO PAGE */
+
+.single-photo-container {
+    max-width: 1148px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* descriptions des photos */
+.photo-description {
+    font-family: 'Space Mono', monospace;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0.1em; 
+    text-transform: uppercase;
+    color: black;
+}
+
+/* section 1 : détail + photo */
+.photo-detail-section {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid #000;
+    padding-bottom: 30px;
+}
+
+.photo-info {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    text-transform: uppercase;
+}
+
+.photo-info h2 {
+    font-size: 66px;
+    line-height: 58px;
+    margin-bottom: 20px;
+}
+
+.photo-info ul {
+    list-style: none;
+    padding: 0;
+}
+
+.photo-info li {
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.photo-display {
+    width: 50%;
+    height: 70vh; /* adapte la hauteur au viewport */
+}
+
+.photo-display img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* conserve le ratio de l'image sans déformation */
+}
+
+/* section 2 : contact & nav */
+.photo-contact-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 118px;
+    border-bottom: 1px solid #000;
+}
+
+.contact-prompt {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+}
+
+.contact-prompt button {
+    width: 272px;
+    height: 50px;
+    background-color: #D8D8D8;
+    border: none;
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.contact-prompt button:hover {
+    background-color: #000;
+    color: #FFF;
+}
+
+/* section 3 : photos apparentées */
+.related-photos-section {
+    margin-top: 60px;
+}
+
+.related-photos-section h3 {
+    font-size: 18px;
+    letter-spacing: 0.1em;
+    margin-bottom: 40px;
+}
+
+.related-photos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* bloc photo réutilisable */
+.photo-block {
+    position: relative;
+    width: 100%;
+    height: 495px;
+    overflow: hidden;
+}
+
+.photo-block .photo-item-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-block-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.photo-block:hover .photo-block-overlay {
+    opacity: 1;
 }

@@ -53,3 +53,5 @@ function register_my_menu() {
 // Hook pour initialiser les fonctionnalités
 add_action( 'after_setup_theme', 'register_my_menu', 'motaphoto_setup' );
 
+// Chargement du Walker d'accessibilité pour les menus
+require_once get_template_directory() . '/inc/walker-menu.php';

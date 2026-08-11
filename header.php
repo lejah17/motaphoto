@@ -26,6 +26,7 @@
                     'theme_location' => 'main-menu',
                     'container'      => false,
                     'menu_class'     => 'nav-menu',
+                    'walker'         => new A11y_Walker_Nav_Menu() // utilisation du Walker
                 ));
             } else {
                 echo '<p class="no-menu-notice">Menu à définir dans Apparence > Menus</p>';

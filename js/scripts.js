@@ -17,4 +17,18 @@ jQuery(document).ready(function($) {
         }
     });
 
+    // Remplissage dynamique du champ RÉF. PHOTO dans la modale
+    $(document).on('click', '.btn-contact', function() {
+        // Récupère la référence depuis l'attribut data-reference ou depuis la page
+        var photoRef = $(this).data('reference') || $('#single-photo-ref').text().trim();
+
+        // Cible le champ texte de CF7 
+        var $refInput = $('.modal-body input[name="ref-photo"]');
+
+        if ($refInput.length && photoRef) {
+            $refInput.val(photoRef);
+        }
+    });
+
 });
+

@@ -9,6 +9,7 @@
                     'theme_location' => 'footer-menu',
                     'container'      => false,
                     'menu_class'     => 'footer-menu',
+                    'walker'         => new A11y_Walker_Nav_Menu() // utilisation du Walker
                 ));
             }
             ?>
