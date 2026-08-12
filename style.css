@@ -283,18 +283,6 @@ p {
     padding: 40px 20px;
 }
 
-/* descriptions des photos */
-.photo-description {
-    font-family: 'Space Mono', monospace;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 14px;
-    line-height: 100%;
-    letter-spacing: 0.1em; 
-    text-transform: uppercase;
-    color: black;
-}
-
 /* section 1 : détail + photo */
 .photo-detail-section {
     display: flex;
@@ -373,6 +361,84 @@ p {
     color: #FFF;
 }
 
+/* Positionnement global de la zone de navigation */
+.photo-navigation {
+    position: relative;
+}
+
+.nav-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.nav-thumbnail-preview {
+    position: relative;
+    width: 81px;
+    height: 71px;
+    margin-bottom: 10px;
+}
+
+/* Masquage par défaut des deux preview */
+.mini-preview {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.mini-preview img {
+    width: 81px !important;
+    height: 71px !important;
+    object-fit: cover;
+    display: block;
+}
+
+/* Au survol de la flèche gauche, on affiche la preview de la photo précédente */
+.nav-container:has(.previous-arrow:hover) .previous-preview {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Au survol de la flèche droite, on affiche la preview de la photo suivante */
+.nav-container:has(.next-arrow:hover) .next-preview {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Solution CSS universelle classique si :has() n'est pas utilisé : */
+.photo-navigation {
+    position: relative;
+}
+
+.nav-arrows {
+    display: flex;
+    gap: 15px;
+}
+
+/* Style des flèches */
+.nav-arrows a.nav-arrow,
+.nav-arrows a.nav-arrow:visited,
+.nav-arrows a.nav-arrow:focus,
+.nav-arrows a.nav-arrow:active {
+    display: inline-block;
+    width: 25px;
+    text-decoration: none !important;
+    color: #000000 !important;
+    text-align: center;
+    transition: transform 0.2s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.nav-arrows a.nav-arrow:hover {
+    transform: scale(1.15); 
+}
+
+
 /* section 3 : photos apparentées */
 .related-photos-section {
     margin-top: 60px;
@@ -402,6 +468,12 @@ p {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 50% !important;
+    display: block;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    margin: 0;
 }
 
 .photo-block-overlay {
@@ -413,11 +485,44 @@ p {
     background-color: rgba(0, 0, 0, 0.5);
     opacity: 0;
     transition: opacity 0.3s ease;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    display: block;
 }
 
 .photo-block:hover .photo-block-overlay {
     opacity: 1;
+}
+
+/* icône oeil */
+.photo-block-overlay .icon-eye {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: inline-block;
+}
+
+/* icône fullscreen */
+.photo-block-overlay .icon-fullscreen {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* zone d'informations */
+.photo-block-info {
+    position: absolute;
+    bottom: 18px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    font-size: 14px;
 }

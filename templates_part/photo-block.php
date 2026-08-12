@@ -11,7 +11,7 @@ $category_name = !empty($categories) ? $categories[0]->name : '';
 ?>
 
 <div class="photo-block">
-    <?php the_post_thumbnail('medium_large', ['class' => 'photo-item-img']); ?>
+    <?php the_post_thumbnail('full', ['class' => 'photo-item-img']); ?>
     
     <!-- Overlay au survol -->
     <div class="photo-block-overlay">

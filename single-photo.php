@@ -61,21 +61,29 @@ get_header();
                 $next_post = get_next_post();
                 $prev_post = get_previous_post();
                 ?>
-                <div class="nav-thumbnail">
-                    <!-- Emplacement pour la miniature au survol -->
-                    <?php if ($next_post) : ?>
-                        <div class="mini-preview">
-                            <?php echo get_the_post_thumbnail($next_post->ID, 'thumbnail'); ?>
-                        </div>
-                    <?php endif; ?>
-                </div>
-                <div class="nav-arrows">
-                    <?php if ($prev_post) : ?>
-                        <a href="<?php echo esc_url(get_permalink($prev_post->ID)); ?>" class="nav-arrow prev-arrow">←</a>
-                    <?php endif; ?>
-                    <?php if ($next_post) : ?>
-                        <a href="<?php echo esc_url(get_permalink($next_post->ID)); ?>" class="nav-arrow next-arrow">→</a>
-                    <?php endif; ?>
+                <div class="nav-container"> <!-- zone globale pour les 2 miniatures -->
+                    <div class="nav-thumbnail-preview"> <!-- Emplacement pour la miniature au survol -->
+                    <!-- Mini-preview précédente (flèche gauche) -->    
+                        <?php if ($prev_post) : ?>
+                            <div class="mini-preview previous-preview">
+                                <?php echo get_the_post_thumbnail($prev_post->ID, 'thumbnail'); ?>
+                            </div>
+                        <?php endif; ?>
+                    <!-- Mini-preview suivante (flèche droite) -->
+                        <?php if ($next_post) : ?>
+                            <div class="mini-preview next-preview">
+                                <?php echo get_the_post_thumbnail($next_post->ID, 'thumbnail'); ?>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                    <div class="nav-arrows">
+                        <?php if ($prev_post) : ?>
+                            <a href="<?php echo esc_url(get_permalink($prev_post->ID)); ?>" class="nav-arrow previous-arrow">←</a>
+                        <?php endif; ?>
+                        <?php if ($next_post) : ?>
+                            <a href="<?php echo esc_url(get_permalink($next_post->ID)); ?>" class="nav-arrow next-arrow">→</a>
+                        <?php endif; ?>
+                    </div>
                 </div>
             </div>
         </section>
@@ -95,24 +103,24 @@ get_header();
             ),
         );
 
-    $related_query = new WP_Query($related_args);
+        $related_query = new WP_Query($related_args);
 
-    // On n'affiche la section QUE si la requête trouve au moins une autre photo
-    if ($related_query->have_posts()) : 
-    ?>
-        <section class="related-photos-section">
-            <h3>VOUS AIMEREZ AUSSI</h3>
-            <div class="related-photos-grid">
-                <?php
-                while ($related_query->have_posts()) : $related_query->the_post();
-                    // inclusion du template part réutilisable
-                    get_template_part('templates_parts/photo-block');
-                endwhile;
-                ?>
-            </div>
-        </section>
-    <?php 
-    endif;
+        // On n'affiche la section QUE si la requête trouve au moins une autre photo
+        if ($related_query->have_posts()) : 
+        ?>
+            <section class="related-photos-section">
+                <h3>VOUS AIMEREZ AUSSI</h3>
+                <div class="related-photos-grid">
+                    <?php
+                    while ($related_query->have_posts()) : $related_query->the_post();
+                        // inclusion du template part réutilisable
+                        get_template_part('templates_part/photo-block');
+                    endwhile;
+                    ?>
+                </div>
+            </section>
+        <?php 
+        endif;
 
     // réinitialiser les données globales de publication
     wp_reset_postdata(); 
