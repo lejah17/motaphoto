@@ -19,11 +19,22 @@ get_header();
         
         // Récupération des taxonomies
         $categories = get_the_terms($photo_id, 'categorie-photo');
-        $category_name = !empty($categories) ? $categories[0]->name : '';
-        $category_slug = !empty($categories) ? $categories[0]->slug : '';
+        // vérification que le champ "catégorie" n'est pas vide
+        if (!empty($categories)) {
+            $category_name = $categories[0]->name; // on appelle la case cochée dans le BO
+            $category_slug = $categories[0]->slug; // ...et le slug associé
+        } else { // sinon, on affiche rien
+            $category_name = '';
+            $category_slug = '';
+}
 
         $formats = get_the_terms($photo_id, 'format');
-        $format_name = !empty($formats) ? $formats[0]->name : '';
+        // idem
+       if (!empty($formats)) {
+            $format_name = $formats[0]->name;
+        } else {
+            $format_name = ''; 
+}
 
         // Récupération de la date (année seulement)
         $date = get_the_date('Y');
@@ -44,14 +55,14 @@ get_header();
             
             <div class="photo-display">
                 <?php if (has_post_thumbnail()) : ?>
-                    <?php the_post_thumbnail('full', ['alt' => get_the_title()]); ?>
+                    <?php the_post_thumbnail('full'); ?>
                 <?php endif; ?>
             </div>
         </section>
 
         <!-- SECTION 2 : contact & navigation (flèches) -->
         <section class="photo-contact-navigation">
-            <div class="contact-prompt">
+            <div class="contact-text">
                 <p>Cette photo vous intéresse ?</p>
                 <button type="button" class="btn-contact" data-reference="<?php echo esc_attr($reference); ?>">Contact</button>
             </div>
@@ -105,7 +116,7 @@ get_header();
 
         $related_query = new WP_Query($related_args);
 
-        // On n'affiche la section QUE si la requête trouve au moins une autre photo
+        // On affiche la section QUE si la requête trouve au moins une autre photo
         if ($related_query->have_posts()) : 
         ?>
             <section class="related-photos-section">
