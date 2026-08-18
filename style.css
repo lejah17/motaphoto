@@ -233,7 +233,7 @@ p {
     font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
-    color: #313144;
+    color: black;
     
     cursor: pointer;
     
@@ -653,4 +653,81 @@ p {
     color: #FFFFFF;
     text-transform: uppercase;
     font-size: 14px;
+}
+
+/* LIGHTBOX */
+.lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 99;
+    display: none !important;
+}
+
+.lightbox.open {
+    display: flex !important; /* affiche la lightbox au clic */
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox__next,
+.lightbox__prev {
+    border: none;
+    width: 107px;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    z-index: 100;
+    text-indent: -3000px;
+    color: transparent;
+    overflow: hidden;
+}
+
+.lightbox__next {
+    background: url(assets/images/navigation_next_\ arrows.svg) center center / 100% 100%;
+    right: 0;
+}
+
+.lightbox__prev {
+    background: url(assets/images/navigation_prev_arrows.svg) center center / 100% 100%;
+    right: auto;
+    left: 0;
+}
+
+.lightbox__close {
+    background: url(assets/images/navigation_close.svg) center center / 100% 100% transparent;
+    border: none;
+    width: 22px;
+    height: 22px;
+    position: fixed;
+    text-indent: -3000px;
+    top: 20px;
+    right: 10px;
+    z-index: 101;
+}
+
+.lightbox button {
+    opacity: .5;
+    cursor: pointer;
+    transition: opacity .3s;
+}
+
+.lightbox button:hover {
+    opacity: 1;
+}
+
+.lightbox__container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0 50px;
+}
+
+.lightbox img {
+    max-width: 564px;
+    height: auto;
 }

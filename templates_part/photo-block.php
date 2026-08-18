@@ -18,9 +18,11 @@ $category_name = !empty($categories) ? $categories[0]->name : '';
         <a href="<?php echo esc_url($post_url); ?>" class="icon-eye">
             <img src="<?php echo get_template_directory_uri(); ?>/assets/images/icon_eye.svg" alt="Voir la photo">
         </a>
+
         <button class="icon-fullscreen" data-full-img="<?php echo esc_url($full_img_url); ?>" data-ref="<?php echo esc_attr($reference); ?>" data-cat="<?php echo esc_attr($category_name); ?>">
             <img src="<?php echo get_template_directory_uri(); ?>/assets/images/icon_fullscreen.svg" alt="Plein écran">
         </button>
+
         <div class="photo-block-info">
             <span class="photo-title"><?php the_title(); ?></span>
             <span class="photo-category"><?php echo esc_html($category_name); ?></span>

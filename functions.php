@@ -21,11 +21,20 @@ function motaphoto_enqueue_assets() {
     // jQuery 
     wp_enqueue_script('jquery');
 
+    // Script Lightbox (placé dans le footer avec 'true')
+    wp_enqueue_script(
+        'motaphoto-lightbox', 
+        get_template_directory_uri() . '/js/lightbox.js', 
+        array('jquery'), 
+        '1.0', 
+        true
+    );
+
     // Script JS personnalisé (placé dans le footer avec 'true')
     wp_enqueue_script(
         'motaphoto-scripts', 
         get_template_directory_uri() . '/js/scripts.js', 
-        array('jquery'), 
+        array('jquery', 'motaphoto-lightbox'), 
         true
     );
 

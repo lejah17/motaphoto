@@ -75,6 +75,10 @@ jQuery(document).ready(function($) {
                     } else {
                         $('.photo-grid').append(data); // ajoute la suite si "Charger plus"
                     }
+
+                // Reconnecte la lightbox à toutes les photos (anciennes + nouvelles au clic sur "Charger plus")
+                Lightbox.init();
+
                     $('.load-more-grid').show(); // on garde le bouton visible
                 } else {
                     if (isFilterChange) {
