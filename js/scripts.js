@@ -30,5 +30,72 @@ jQuery(document).ready(function($) {
         }
     });
 
+    /* Gestion des photos de la page d'accueil */
+
+    // Fonction récupérer et afficher les photos
+    function fetch_photos(isFilterChange = false) {
+        let displayed_photo = [];
+
+        // S'il n'y a pas de changement de filtre, on récupère les ID des photos déjà affichées
+        if (!isFilterChange) {
+            $('.photo-block').each(function() {
+                let id = $(this).attr('data-id');
+                if (id) {
+                    displayed_photo.push(id);
+                }
+            });
+        }
+
+        // Récupération des valeurs des filtres
+        let categorie = $('#filter-categorie-photo').val();
+        let format    = $('#filter-format').val();
+        let order     = $('#filter-order').val();
+
+        $.ajax({
+            url: ajax_params.ajaxurl,
+            type: 'POST',
+            data: {
+                'action': 'load_more_photos',
+                'displayed_photo': displayed_photo,
+                'categorie-photo': categorie,
+                'format': format,
+                'order': order
+            },
+            beforeSend: function() {
+                if (isFilterChange) {
+                    $('.photo-grid').css('opacity', '0.5'); // effet visuel au changement de filtre
+                }
+            },
+            success: function(data) {
+                $('.photo-grid').css('opacity', '1');
+
+                if (data && data.trim() !== '' && !data.includes('no-photos')) {
+                    if (isFilterChange) {
+                        $('.photo-grid').html(data); // remplace la grille si filtre actif
+                    } else {
+                        $('.photo-grid').append(data); // ajoute la suite si "Charger plus"
+                    }
+                    $('.load-more-grid').show(); // on garde le bouton visible
+                } else {
+                    if (isFilterChange) {
+                        $('.photo-grid').html(data);
+                    }
+                    $('.load-more-grid').hide(); // on masque le bouton s'il n'y a plus de photos
+                }
+            }
+        });
+    }
+
+        // Événement type A : changement sur l'un des filtres
+        $(document).on('change', '.photo-select', function() {
+            fetch_photos(true);
+        });
+
+        // Événement type B : clic sur le bouton "Charger plus"
+        $(document).on('click', '.load-more-btn', function(e) {
+            e.preventDefault();
+            fetch_photos(false);
+        });
 });
+
 

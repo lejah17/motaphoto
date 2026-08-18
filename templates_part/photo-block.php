@@ -10,7 +10,7 @@ $categories = get_the_terms($photo_id, 'categorie-photo');
 $category_name = !empty($categories) ? $categories[0]->name : '';
 ?>
 
-<div class="photo-block">
+<div class="photo-block" data-id="<?php echo $photo_id; ?>">
     <?php the_post_thumbnail('full', ['class' => 'photo-item-img']); ?>
     
     <!-- Overlay au survol -->

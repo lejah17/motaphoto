@@ -28,6 +28,15 @@ function motaphoto_enqueue_assets() {
         array('jquery'), 
         true
     );
+
+    // Prérequis pour la requête Ajax
+    wp_localize_script(
+        'motaphoto-scripts', 
+        'ajax_params',     
+        array(
+            'ajaxurl' => admin_url('admin-ajax.php')
+        )
+    );
 }
 // Hook pour exécuter le chargement des scripts et styles
 add_action('wp_enqueue_scripts', 'motaphoto_enqueue_assets');
@@ -42,6 +51,7 @@ function motaphoto_setup() {
     add_theme_support('post-thumbnails');
 }
 
+
 // Fonction pour les menus
 function register_my_menu() {
     register_nav_menus( array(
@@ -55,3 +65,59 @@ add_action( 'after_setup_theme', 'register_my_menu', 'motaphoto_setup' );
 
 // Chargement du Walker d'accessibilité pour les menus
 require_once get_template_directory() . '/inc/walker-menu.php';
+
+// Fonction pour le bouton "Charger plus" et pour les filtres et le tri d'affichage
+function load_more_photos() {
+    // récupération des ID déjà affichés
+    $displayed_photo = isset($_POST['displayed_photo']) ? array_map('intval', $_POST['displayed_photo']) : array();
+
+    // récupération des filtres actifs
+    $categorie = isset($_POST['categorie-photo']) ? sanitize_text_field($_POST['categorie-photo']) : '';
+    $format    = isset($_POST['format']) ? sanitize_text_field($_POST['format']) : '';
+    $order     = isset($_POST['order']) ? sanitize_text_field($_POST['order']) : 'DESC';
+
+    // Si un filtre est actif, on vide le tableau d'exclusion pour repartir de zéro
+    if (!empty($categorie) || !empty($format)) {
+        $displayed_photo = array();
+    }
+
+    $args = array(
+        'post_type'      => 'photo',
+        'posts_per_page' => 8,
+        'orderby'        => (!empty($categorie) || !empty($format)) ? 'date' : 'rand', // tri par date si filtre actif, sinon aléatoire
+        'order'          => $order,
+        'post__not_in'   => $displayed_photo, // exclut les photos déjà affichées
+        'tax_query'      => array('relation' => 'AND'),
+    );
+
+    if (!empty($categorie)) {
+        $args['tax_query'][] = array(
+            'taxonomy' => 'categorie-photo',
+            'field'    => 'slug',
+            'terms'    => $categorie,
+        );
+    }
+
+    if (!empty($format)) {
+        $args['tax_query'][] = array(
+            'taxonomy' => 'format',
+            'field'    => 'slug',
+            'terms'    => $format,
+        );
+    }
+
+    $photo_query = new WP_Query($args);
+
+    if ($photo_query->have_posts()) :
+        while ($photo_query->have_posts()) : $photo_query->the_post();
+            get_template_part('templates_part/photo-block'); // appel le template-part tant qu'il y a des photos à afficher
+        endwhile;
+        wp_reset_postdata();
+    endif;
+
+    // obligatoire à la fin d'une fonction AJAX WordPress pour fermer la connexion
+    wp_die();
+}
+// associe la fonction aux requêtes AJAX de WordPress (utilisateurs connectés et non-connectés)
+add_action('wp_ajax_load_more_photos', 'load_more_photos');
+add_action('wp_ajax_nopriv_load_more_photos', 'load_more_photos');
