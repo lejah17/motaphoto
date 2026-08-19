@@ -1,5 +1,17 @@
 jQuery(document).ready(function($) {
     
+    // Gestion du menu Burger Mobile
+    $(document).on('click', '.burger-btn', function() {
+        $(this).toggleClass('open');
+        $('.main-navigation').toggleClass('open');
+    });
+    // Fermeture du menu mobile au clic sur un lien du menu
+    $(document).on('click', '.main-navigation a', function() {
+        $('.burger-btn').removeClass('open');
+        $('.main-navigation').removeClass('open');
+    });
+
+
     // Sélection de la modale
     var $modal = $('#contact-modal');
 

@@ -18,6 +18,11 @@
             </a>
         </div>
 
+        <!-- Bouton menu burger mobile -->
+        <button class="burger-btn" aria-label="Menu mobile">
+            <img src="<?php echo get_template_directory_uri(); ?>/assets/images/burger_btn_open.svg" alt="Menu" class="burger-icon">
+        </button>
+
         <!-- Navigation principale dynamique -->
         <nav class="main-navigation" role="navigation" aria-label="<?php esc_attr_e('Menu Principal', 'motaphoto'); ?>">
             <?php

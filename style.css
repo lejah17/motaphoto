@@ -94,6 +94,10 @@ p {
     display: block;
 }
 
+.burger-btn {
+    display: none;
+}
+
 /* Menu Header */
 .nav-menu {
     display: flex;
@@ -704,7 +708,7 @@ p {
     height: 22px;
     position: fixed;
     text-indent: -3000px;
-    top: 20px;
+    top: 100px;
     right: 10px;
     z-index: 101;
 }
@@ -729,5 +733,196 @@ p {
 
 .lightbox img {
     max-width: 564px;
-    height: auto;
+    max-height: 495px;
+}
+
+/* Alignement du contenu central */
+.lightbox__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 50px;
+}
+
+/* Zone d'informations sous la photo */
+.lightbox__infos {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 10px;
+    color: #FFFFFF;
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+.lightbox__ref {
+    float: left;
+}
+
+.lightbox__category {
+    float: right;
+}
+
+/* Animation du loader */
+.lightbox__loader {
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+
+/**** RESPONSIVE MOBILE (<= 768px) ***/
+
+@media screen and (max-width: 768px) {
+
+    /* HEADER & MENU BURGER */
+    .site-header {
+        position: relative;
+        z-index: 1000;
+    }
+
+    /* Bouton Burger */
+    .burger-btn {
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        z-index: 1001; /* Reste au-dessus du menu rouge */
+        width: 30px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .burger-icon {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    /* Changement d'icône vers la croix quand le menu est ouvert */
+    .burger-btn.open .burger-icon {
+        content: url('assets/images/burger_btn_close.svg'); /* Remplace le SVG burger par le SVG croix */
+    }
+
+    /* Mnu plein écran rouge */
+    .main-navigation {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: #E00000; 
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s ease-in-out;
+        z-index: 999;
+    }
+
+    .main-navigation.open {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .main-navigation ul {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        padding: 0;
+    }
+
+    .main-navigation a {
+        color: #FFFFFF !important;
+        font-family: 'Space Mono', monospace;
+        font-size: 28px;
+        text-transform: uppercase;
+        text-decoration: none;
+    }
+
+
+    /* ACCUEIL : FILTRES & GRILLE PHOTO */
+    /* Empilement vertical des selecteurs de filtres */
+    .photo-filters {
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+    }
+
+    .photo-select {
+        width: 100%;
+    }
+
+    /* Passage de la grille photo à 1 seule colonne */
+    .photo-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px;
+    }
+
+
+    /* PAGE SINGLE PHOTO */
+    .single-photo-container {
+        padding: 20px;
+    }
+
+    /* les infos passent au-dessus de l'image principale */
+    .photo-detail-section {
+        flex-direction: column-reverse;
+        gap: 20px;
+    }
+
+    .photo-info h2 {
+        font-size: 28px;
+        line-height: 1.2;
+    }
+
+    .photo-info ul {
+        font-size: 14px;
+        line-height: 2;
+    }
+
+    /* Bloc Contact & Navigation */
+    .photo-contact-navigation {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        text-align: center;
+    }
+
+    /* Les miniatures de navigation sont masquées */
+    .nav-thumbnail-preview {
+        display: none !important;
+    }
+
+    /* Grille des photos similaires sur 1 colonne */
+    .related-photos-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+
+    /* FOOTER MOBILE (Footer_mobile) */
+    .site-footer .footer-menu {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        text-align: center;
+        padding: 30px 0;
+    }
+
+
+    /* MODALE DE CONTACT MOBILE */
+    .modal-content {
+        width: 90% !important;
+        padding: 30px 20px !important;
+    }
 }

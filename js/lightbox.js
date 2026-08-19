@@ -1,43 +1,48 @@
-// Fonction utilitaire pour récupérer l'URL de l'image
-function getImageUrl(element) {
-    let url = element.getAttribute('href');
-    if (!url) {
-        url = element.dataset.fullImg;
-    }
-    return url;
+// Fonction utilitaire pour récupérer l'ensemble des données d'une image
+function getImageData(element) {
+    return {
+        url: element.getAttribute('href') || element.dataset.fullImg,
+        ref: element.dataset.ref || '',
+        cat: element.dataset.cat || ''
+    };
 }
 
 class Lightbox {
-
+ 
     /**
      * Initialise les événements sur toutes les icônes plein écran
      */
     static init () {
         const links = Array.from(document.querySelectorAll('.icon-fullscreen'));
-        
-        // Construction du tableau de toutes les URLs de la page
-        const gallery = links.map(link => getImageUrl(link));
+        // Tableau d'objets { url, ref, cat }
+        const gallery = links.map(link => getImageData(link)).filter(item => item.url);
 
         links.forEach(link => {
-            link.addEventListener('click', e => {
-                e.preventDefault();
-                const url = getImageUrl(e.currentTarget);
-                
-                if (url) {
-                    new Lightbox(url, gallery);
-                }
-            });
+            link.removeEventListener('click', Lightbox.handleClick);
+            link.addEventListener('click', e => Lightbox.handleClick(e, gallery));
         });
     }
 
+    static handleClick (e, gallery) {
+        e.preventDefault();
+        const data = getImageData(e.currentTarget);
+        if (data.url) {
+            new Lightbox(data, gallery);
+        }
+    }
+
     /**
-     * @param {string} url - URL de l'image cliquée
-     * @param {Array} images - Liste de toutes les URLs de la galerie
+     * @param {Object} data - Données de la photo cliquée
+     * @param {string} data.url - URL de l'image
+     * @param {string} data.ref - Référence de la photo
+     * @param {string} data.cat - Catégorie de la photo
+     * @param {Array<Object>} images - Liste des objets {url, ref, cat} de la galerie
      */
-    constructor (url, images) {
-        this.images = images;
+
+    constructor (data, images) {
+        this.images = images; // Tableau d'objets
         this.element = this.buildDOM();
-        this.loadImage(url);
+        this.loadImage(data);
         document.body.appendChild(this.element);
         this.open();
     }
@@ -45,6 +50,7 @@ class Lightbox {
     /**
      * Ouvre la lightbox en lui ajoutant la classe .open
      */
+
     open () {
         this.element.classList.add('open');
     }
@@ -53,13 +59,24 @@ class Lightbox {
      * Génère la structure HTML de la lightbox
      * @return {HTMLElement}
      */
+
     buildDOM () {
         const dom = document.createElement('div');
         dom.classList.add('lightbox');
+        
+        // Structure HTML avec la zone d'infos sous l'image
         dom.innerHTML = `<button class="lightbox__close">Fermer</button>
-            <button class="lightbox__next">Suivant</button>
-            <button class="lightbox__prev">Précédent</button>
-            <div class="lightbox__container"></div>`;
+            <div class="lightbox__container">
+                <button class="lightbox__prev">Précédent</button>
+                <button class="lightbox__next">Suivant</button>
+                <div class="lightbox__content">
+                    <div class="lightbox__media"></div>
+                    <div class="lightbox__infos">
+                        <span class="lightbox__ref"></span>
+                        <span class="lightbox__category"></span>
+                    </div>
+                </div>
+            </div>`;
         
         dom.querySelector('.lightbox__close').addEventListener('click', this.close.bind(this));
         dom.querySelector('.lightbox__next').addEventListener('click', this.next.bind(this));
@@ -70,55 +87,52 @@ class Lightbox {
 
     /**
      * Charge l'image dans le conteneur avec un loader
-     * @param {string} url 
+     * @param {data} Données 
      */
-    loadImage (url) {
-        this.url = url;
+
+    loadImage (data) {
+        this.currentData = data;
         const image = new Image();
-        const container = this.element.querySelector('.lightbox__container');
-        const loader = document.createElement('div');
+        const mediaContainer = this.element.querySelector('.lightbox__media');
+        const refSpan = this.element.querySelector('.lightbox__ref');
+        const catSpan = this.element.querySelector('.lightbox__category');
+        const loader = document.createElement('img'); // ajout d'un loader pendant le chargement
         loader.classList.add('lightbox__loader');
+        loader.src = '/assets/images/loader.svg'; 
+        mediaContainer.innerHTML = '';
+        mediaContainer.appendChild(loader);
         
-        container.innerHTML = '';
-        container.appendChild(loader);
-        
+
+        // Mise à jour des textes d'informations
+        refSpan.textContent = data.ref ? data.ref : '';
+        catSpan.textContent = data.cat ? data.cat.toUpperCase() : '';
+
         image.onload = () => {
-            container.removeChild(loader);
-            container.appendChild(image);
+            mediaContainer.removeChild(loader);
+            mediaContainer.appendChild(image);
         };
-        image.src = url;
+        image.src = data.url;
     }
 
-    /**
-     * Ferme la lightbox et la retire du DOM
-     */
     close (e) {
-        if (e) {
-            e.preventDefault();
-        }
-        if (this.element.parentElement) {
+        if (e) e.preventDefault();
+        if (this.element && this.element.parentElement) {
             this.element.parentElement.removeChild(this.element);
         }
     }
 
-    /**
-     * Passe à l'image suivante
-     */
     next (e) {
         e.preventDefault();
-        let i = this.images.findIndex(image => image === this.url);
+        let i = this.images.findIndex(item => item.url === this.currentData.url);
         if (i === this.images.length - 1) {
             i = -1;
         }
         this.loadImage(this.images[i + 1]);
     }
 
-    /**
-     * Passe à l'image précédente
-     */
     prev (e) {
         e.preventDefault();
-        let i = this.images.findIndex(image => image === this.url);
+        let i = this.images.findIndex(item => item.url === this.currentData.url);
         if (i === 0) {
             i = this.images.length;
         }
