@@ -124,8 +124,8 @@ class Lightbox {
     next (e) {
         e.preventDefault();
         let i = this.images.findIndex(item => item.url === this.currentData.url);
-        if (i === this.images.length - 1) {
-            i = -1;
+        if (i === this.images.length - 1) { // si sur la dernière image
+            i = -1; // Repart du début
         }
         this.loadImage(this.images[i + 1]);
     }
@@ -133,8 +133,8 @@ class Lightbox {
     prev (e) {
         e.preventDefault();
         let i = this.images.findIndex(item => item.url === this.currentData.url);
-        if (i === 0) {
-            i = this.images.length;
+        if (i <= 0) { // si sur la première image
+            i = this.images.length; // Repart de la fin
         }
         this.loadImage(this.images[i - 1]);
     }

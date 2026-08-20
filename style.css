@@ -219,40 +219,107 @@ p {
     display: flex;
 }
 
-/* Selects (champs déroulants) */
-.photo-select {
-    appearance: none; 
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    
-    width: 260px; 
-    height: 42px;
-    padding: 0 18px;
-    
-    background-color: #FFFFFF;
-    border: 1px solid #B8BBC2;
-    border-radius: 8px;
-    
-    font-family: 'Space Mono', monospace;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: black;
-    
-    cursor: pointer;
-    
-    /* Chevron vers le bas */
-    background-image: url('../assets/images/chevron-down-s.svg');
-    background-repeat: no-repeat;
-    background-position: right 15px center;
-    background-size: 14px;
+/* Stylisation Select2 */
+
+.select2-container {
+    width: 260px !important;
+    max-width: 100%;
 }
 
-.photo-select:hover,
-.photo-select:focus {
-    border-color: #215AFF;
-    outline: none;
+/* Bouton principal du select */
+.select2-container--default .select2-selection--single {
+    height: 42px !important;
+    border: 1px solid #B8BBC2 !important;
+    border-radius: 8px !important;
+    padding: 6px 18px !important;
+    display: flex;
+    align-items: center;
+    background-color: #FFFFFF !important;
+    cursor: pointer;
 }
+
+/* Texte sélectionné */
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    font-family: 'Space Mono', monospace !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    color: #000000 !important;
+    padding-left: 0 !important;
+}
+
+.select2-container--default.select2-container--open .select2-selection--single {
+    border-color: #0000FF !important; 
+    border-bottom-left-radius: 0 !important; /* coins bas carrés pour coller au dropdown */
+    border-bottom-right-radius: 0 !important;
+}
+ /* Masquer l'intitulé du filtre quand la liste est ouvert */
+.select2-container--default.select2-container--open .select2-selection--single .select2-selection__rendered {
+    opacity: 0 !important; /* Rendu invisible du texte à l'ouverture */
+}
+
+/* Masquer la flèche par défaut de Select2 pour utiliser nos chevrons */
+.select2-container--default .select2-selection--single .select2-selection__arrow b {
+    display: none !important;
+}
+
+/* chevrons */
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 40px !important;
+    right: 12px !important;
+    width: 14px !important;
+    background: url('assets/images/chevron-down-s.svg') center center / contain no-repeat !important;
+}
+.select2-container--default.select2-container--open .select2-selection--single .select2-selection__arrow {
+    background: url('assets/images/chevron-up-s.svg') center center / contain no-repeat !important;
+}
+
+/* Conteneur du menu déroulant (dropdown) */
+.select2-dropdown {
+    border: none !important;
+    border-top: none !important; /* Fusionne avec le bas du champ */
+    border-radius: 0 0 8px 8px !important; /* Arrondi uniquement en bas */
+    overflow: hidden;
+    margin-top: 0 !important; /* Supprime l'espace vide */
+    box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Options de la liste (base) */
+.select2-container--default .select2-results__option {
+    font-family: 'Space Mono', monospace !important;
+    font-size: 12px !important;
+    padding: 10px 18px !important;
+    color: #000000;
+    cursor: pointer;
+}
+
+/* Option sélectionnée (si non survolée) */
+.select2-container--default .select2-results__option[aria-selected="true"] {
+    background-color: #E00000;
+    color: #FFFFFF !important;
+}
+
+/* Animation du dégradé de couleur et de la typographie au survol */
+@keyframes filterHoverGradient {
+    0% {
+        background-color: #FFD6D6; 
+        color: #000000;            
+    }
+    50% {
+        background-color: #FE5858; 
+        color: #000000;            
+    }
+    100% {
+        background-color: #E00000; 
+        color: #FFFFFF;            
+    }
+}
+
+/* Application de l'animation au survol des options */
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+    animation: filterHoverGradient 0.4s forwards ease-in-out !important;
+}
+
 
 /* Grille des photos */
 .photo-grid {
@@ -787,6 +854,10 @@ p {
         z-index: 1000;
     }
 
+    .header-container {
+        padding: 0 30px;
+    }
+
     /* Bouton Burger */
     .burger-btn {
         background: transparent;
@@ -845,40 +916,56 @@ p {
     .main-navigation a {
         color: #FFFFFF !important;
         font-family: 'Space Mono', monospace;
-        font-size: 28px;
+        font-size: 44px;
         text-transform: uppercase;
         text-decoration: none;
     }
 
 
-    /* ACCUEIL : FILTRES & GRILLE PHOTO */
+    /* ACCUEIL : HERO, FILTRES & GRILLE PHOTO */
+    /* Hero Header */
+    .hero-header-display{
+        height: auto;
+    }
+
+    .hero-header-title h1{
+        font-size: 27.5px;
+    }
+    
     /* Empilement vertical des selecteurs de filtres */
     .photo-filters {
         flex-direction: column;
-        gap: 15px;
-        width: 100%;
+        gap: 8px;
     }
 
-    .photo-select {
-        width: 100%;
+    .photo-filters-catform {
+        flex-direction: column;
+        gap: 8px;
     }
+
 
     /* Passage de la grille photo à 1 seule colonne */
     .photo-grid {
         grid-template-columns: 1fr !important;
         gap: 20px;
+        margin: 0 29px;
+    }
+
+    .photo-block {
+        height: 279px;
     }
 
 
     /* PAGE SINGLE PHOTO */
     .single-photo-container {
-        padding: 20px;
+        padding: 29px;
     }
 
     /* les infos passent au-dessus de l'image principale */
     .photo-detail-section {
         flex-direction: column-reverse;
         gap: 20px;
+        padding: 0 28px 43px 28px;
     }
 
     .photo-info h2 {
@@ -891,17 +978,32 @@ p {
         line-height: 2;
     }
 
+    .photo-display {
+        width: 100%;
+        height: auto;
+    }
+
     /* Bloc Contact & Navigation */
     .photo-contact-navigation {
         flex-direction: column;
         align-items: center;
         gap: 20px;
         text-align: center;
+        margin-top: 24px;
+    }
+
+    .contact-text {
+        flex-direction: column;
+        gap: 15px;
     }
 
     /* Les miniatures de navigation sont masquées */
     .nav-thumbnail-preview {
         display: none !important;
+    }
+
+    .related-photos-section {
+        margin-top: 24px;
     }
 
     /* Grille des photos similaires sur 1 colonne */

@@ -1,5 +1,10 @@
 jQuery(document).ready(function($) {
     
+    // Initialisation du composant Select2 sur les filtres
+    $('.photo-select').select2({
+        minimumResultsForSearch: Infinity // Masque la barre de recherche
+    });
+
     // Gestion du menu Burger Mobile
     $(document).on('click', '.burger-btn', function() {
         $(this).toggleClass('open');
@@ -102,8 +107,8 @@ jQuery(document).ready(function($) {
         });
     }
 
-        // Événement type A : changement sur l'un des filtres
-        $(document).on('change', '.photo-select', function() {
+        // Événement type A : écoute des filtres avec Select2
+        $('.photo-select').on('change.select2', function() {
             fetch_photos(true);
         });
 

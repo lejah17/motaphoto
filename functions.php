@@ -18,8 +18,23 @@ function motaphoto_enqueue_assets() {
         array('motaphoto-fonts')
     );
 
+    // CSS Select2 (CDN) pour les filtres
+    wp_enqueue_style(
+        'select2-css', 
+        'https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css'
+    );
+
     // jQuery 
     wp_enqueue_script('jquery');
+
+    // JS Select2 (CDN - dépend de jQuery)
+    wp_enqueue_script(
+        'select2-js', 
+        'https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js', 
+        array('jquery'), 
+        '4.1.0', 
+        true
+    );
 
     // Script Lightbox (placé dans le footer avec 'true')
     wp_enqueue_script(
@@ -34,7 +49,7 @@ function motaphoto_enqueue_assets() {
     wp_enqueue_script(
         'motaphoto-scripts', 
         get_template_directory_uri() . '/js/scripts.js', 
-        array('jquery', 'motaphoto-lightbox'), 
+        array('jquery', 'select2-js', 'motaphoto-lightbox'), 
         true
     );
 
@@ -43,7 +58,8 @@ function motaphoto_enqueue_assets() {
         'motaphoto-scripts', 
         'ajax_params',     
         array(
-            'ajaxurl' => admin_url('admin-ajax.php')
+            'ajaxurl' => admin_url('admin-ajax.php'),
+            'theme_url' => get_template_directory_uri()
         )
     );
 }
@@ -70,7 +86,8 @@ function register_my_menu() {
 }
 
 // Hook pour initialiser les fonctionnalités
-add_action( 'after_setup_theme', 'register_my_menu', 'motaphoto_setup' );
+add_action( 'after_setup_theme', 'motaphoto_setup' );
+add_action( 'after_setup_theme', 'register_my_menu' );
 
 // Chargement du Walker d'accessibilité pour les menus
 require_once get_template_directory() . '/inc/walker-menu.php';
@@ -84,11 +101,6 @@ function load_more_photos() {
     $categorie = isset($_POST['categorie-photo']) ? sanitize_text_field($_POST['categorie-photo']) : '';
     $format    = isset($_POST['format']) ? sanitize_text_field($_POST['format']) : '';
     $order     = isset($_POST['order']) ? sanitize_text_field($_POST['order']) : 'DESC';
-
-    // Si un filtre est actif, on vide le tableau d'exclusion pour repartir de zéro
-    if (!empty($categorie) || !empty($format)) {
-        $displayed_photo = array();
-    }
 
     $args = array(
         'post_type'      => 'photo',
