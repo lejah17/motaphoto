@@ -67,14 +67,17 @@ class Lightbox {
         // Structure HTML avec la zone d'infos sous l'image
         dom.innerHTML = `<button class="lightbox__close">Fermer</button>
             <div class="lightbox__container">
-                <button class="lightbox__prev">Précédent</button>
-                <button class="lightbox__next">Suivant</button>
-                <div class="lightbox__content">
+                <!-- Zone image + flèches -->
+                <div class="lightbox__media-container">
+                    <button class="lightbox__prev" aria-label="Photo précédente">Précédent</button>
                     <div class="lightbox__media"></div>
-                    <div class="lightbox__infos">
-                        <span class="lightbox__ref"></span>
-                        <span class="lightbox__category"></span>
-                    </div>
+                    <button class="lightbox__next" aria-label="Photo suivante">Suivant</button>
+                </div>
+
+                <!-- Zone infos en dessous -->
+                <div class="lightbox__infos">
+                    <span class="lightbox__ref"></span>
+                    <span class="lightbox__category"></span>
                 </div>
             </div>`;
         
