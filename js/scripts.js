@@ -1,4 +1,5 @@
 jQuery(document).ready(function($) {
+    'use strict';
     
     // Initialisation du composant Select2 sur les filtres
     $('.photo-select').select2({
@@ -10,40 +11,40 @@ jQuery(document).ready(function($) {
         $(this).toggleClass('open');
         $('.main-navigation').toggleClass('open');
     });
+
     // Fermeture du menu mobile au clic sur un lien du menu
     $(document).on('click', '.main-navigation a', function() {
         $('.burger-btn').removeClass('open');
         $('.main-navigation').removeClass('open');
     });
 
+    // Sélection de la modale et des éléments
+    const $modal = $('#contact-modal');
+    const $photoGrid = $('.photo-grid');
+    const $loadMoreGrid = $('.load-more-grid');
 
-    // Sélection de la modale
-    var $modal = $('#contact-modal');
-
-    // Ouverture de la modale au clic 
+    // Ouverture de la modale au clic & remplissage dynamique du champ RÉF. PHOTO
     // cible les liens du menu ou boutons avec la classe .menu-item-contact ou l'ID #btn-contact
     $(document).on('click', '#menu-item-contact a, .btn-contact, a[href="#contact"]', function(event) {
         event.preventDefault();
-        $('#contact-modal').addClass('open').attr('aria-hidden', 'false');
+
+        // Récupère la référence depuis l'attribut data-reference ou depuis la page
+        const photoRef = $(this).data('reference') || $('#single-photo-ref').text().trim();
+
+        // Cible le champ texte de CF7 
+        const $refInput = $('.modal-body input[name="ref-photo"]');
+
+        if ($refInput.length && photoRef) {
+            $refInput.val(photoRef);
+        }
+
+        $modal.addClass('open').attr('aria-hidden', 'false');
     });
 
     // Fermeture de la modale au clic en dehors du contenu (sur l'overlay sombre)
     $(document).on('click', '#contact-modal', function(event) {
         if ($(event.target).is('#contact-modal')) {
-            $('#contact-modal').removeClass('open').attr('aria-hidden', 'true');
-        }
-    });
-
-    // Remplissage dynamique du champ RÉF. PHOTO dans la modale
-    $(document).on('click', '.btn-contact', function() {
-        // Récupère la référence depuis l'attribut data-reference ou depuis la page
-        var photoRef = $(this).data('reference') || $('#single-photo-ref').text().trim();
-
-        // Cible le champ texte de CF7 
-        var $refInput = $('.modal-body input[name="ref-photo"]');
-
-        if ($refInput.length && photoRef) {
-            $refInput.val(photoRef);
+            $modal.removeClass('open').attr('aria-hidden', 'true');
         }
     });
 
@@ -80,43 +81,46 @@ jQuery(document).ready(function($) {
             },
             beforeSend: function() {
                 if (isFilterChange) {
-                    $('.photo-grid').css('opacity', '0.5'); // effet visuel au changement de filtre
+                    $photoGrid.css('opacity', '0.5'); // effet visuel au changement de filtre
                 }
             },
             success: function(data) {
-                $('.photo-grid').css('opacity', '1');
+                $photoGrid.css('opacity', '1');
 
                 if (data && data.trim() !== '' && !data.includes('no-photos')) {
                     if (isFilterChange) {
-                        $('.photo-grid').html(data); // remplace la grille si filtre actif
+                        $photoGrid.html(data); // remplace la grille si filtre actif
                     } else {
-                        $('.photo-grid').append(data); // ajoute la suite si "Charger plus"
+                        $photoGrid.append(data); // ajoute la suite si "Charger plus"
                     }
 
-                // Reconnecte la lightbox à toutes les photos (anciennes + nouvelles au clic sur "Charger plus")
-                Lightbox.init();
+                    // Reconnecte la lightbox à toutes les photos (anciennes + nouvelles au clic sur "Charger plus")
+                    if (typeof Lightbox !== 'undefined' && typeof Lightbox.init === 'function') {
+                        Lightbox.init();
+                    }
 
-                    $('.load-more-grid').show(); // on garde le bouton visible
+                    $loadMoreGrid.show(); // on garde le bouton visible
                 } else {
                     if (isFilterChange) {
-                        $('.photo-grid').html(data);
+                        $photoGrid.html(data);
                     }
-                    $('.load-more-grid').hide(); // on masque le bouton s'il n'y a plus de photos
+                    $loadMoreGrid.hide(); // on masque le bouton s'il n'y a plus de photos
                 }
+            },
+            error: function() {
+                $photoGrid.css('opacity', '1');
             }
         });
     }
 
-        // Événement type A : écoute des filtres avec Select2
-        $('.photo-select').on('change.select2', function() {
-            fetch_photos(true);
-        });
+    // Événement type A : écoute des filtres avec Select2
+    $('.photo-select').on('change.select2', function() {
+        fetch_photos(true);
+    });
 
-        // Événement type B : clic sur le bouton "Charger plus"
-        $(document).on('click', '.load-more-btn', function(e) {
-            e.preventDefault();
-            fetch_photos(false);
-        });
+    // Événement type B : clic sur le bouton "Charger plus"
+    $(document).on('click', '.load-more-btn', function(e) {
+        e.preventDefault();
+        fetch_photos(false);
+    });
 });
-
-

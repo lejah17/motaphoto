@@ -7,7 +7,19 @@ Version: 1.0.0
 Text Domain: motaphoto
 */
 
-/* --- Reset CSS & Base Styles --- */
+/* --- Variables et reset CSS --- */
+
+:root {
+    --font-main: 'Space Mono', monospace;
+    --font-sec: 'Poppins', sans-serif;
+    --color-black: #000000;
+    --color-white: #FFFFFF;
+    --color-red: #E00000;
+    --color-gray-light: #D8D8D8;
+    --color-gray-border: #B8BBC2;
+    --color-blue-accent: #0000FF;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -19,59 +31,53 @@ html {
 }
 
 body {
-    font-family: 'Space Mono', monospace;
-    color: black;
+    font-family: var(--font-main);
+    color: var(--color-black);
+}
+
+/* Typographies */
+
+h1, h2, h3 {
+    font-family: var(--font-main);
+    text-transform: uppercase;
+    color: var(--color-black);
 }
 
 h1 {
-    font-family: 'Space Mono', monospace;
     font-weight: 700;
     font-style: italic;
     font-size: 96px;
     line-height: 100%;
-    letter-spacing: 0;
-    text-transform: uppercase;
-    color: black;
 }
 
 h2 {
-    font-family: 'Space Mono', monospace;
     font-weight: 400;
     font-style: italic;
     font-size: 66px;
     line-height: 58px;
-    letter-spacing: 0;
-    text-transform: uppercase;
-    color: black;
 }
 
 h3 {
-    font-family: 'Space Mono', monospace;
     font-weight: 400;
-    font-style: normal;
     font-size: 18px;
     line-height: 100%;
     letter-spacing: 0.1em; 
-    text-transform: uppercase;
-    color: black;
 }
 
 p {
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-sec);
     font-weight: 300;
-    font-style: normal;
     font-size: 14px;
     line-height: 100%;
-    letter-spacing: 0;
-    color: black;
+    color: var(--color-black);
 }
 
-/* HEADER */
+/* HEADER & FOOTER */
 
 .site-header {
     width: 100%;
     height: 80px;
-    background-color: white;
+    background-color: var(--color-white);
     box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.09);
     position: sticky;
     top: 0;
@@ -108,37 +114,28 @@ p {
 }
 
 .nav-menu li a {
-    font-family: 'Space Mono', monospace;
+    font-family: var(--font-main);
     font-size: 16px;
-    font-style: normal;
-    font-weight: 400;
     text-decoration: none;
-    color: black;
+    color: var(--color-black);
     transition: font-weight 0.2s ease, color 0.3s ease;
 }
 
-.nav-menu li a:hover {
-    font-weight: 700;
-}
-
-/* Style de la page active sur le menu principal */
+/* Au survol et page active */
+.nav-menu li a:hover,
 .nav-menu li a[aria-current="page"] {
     font-weight: 700;
 }
 
 
-/* FOOTER */
-
 .site-footer {
     width: 100%;
     height: 60px;
-    border-top: 1px solid black;
+    border-top: 1px solid var(--color-black);
     margin-top: auto;
 }
 
 .footer-container {
-    max-width: 100%;
-    margin: 0 auto;
     height: 100%;
     display: flex;
     justify-content: center;
@@ -149,15 +146,13 @@ p {
     display: flex;
     list-style: none;
     gap: 86px;
-    margin: 0;
-    padding: 0;
 }
 
 .footer-menu li a {
-    font-family: 'Space Mono', monospace;
+    font-family: var(--font-main);
     font-size: 16px;
     text-decoration: none;
-    color: black;
+    color: var(--color-black);
 }
 
 .footer-menu li a:hover {
@@ -191,13 +186,7 @@ p {
 
 .hero-header-title h1 {
     color: transparent;
-    -webkit-text-stroke: 2px #FFFFFF;
-    font-family: 'Space Mono', monospace;
-    font-weight: 700;
-    font-style: italic;
-    font-size: 96px;
-    line-height: 100%;
-    letter-spacing: 0%;
+    -webkit-text-stroke: 2px var(--color-white);
 }
 
 /* Filtres */
@@ -219,7 +208,7 @@ p {
     display: flex;
 }
 
-/* Stylisation Select2 */
+/*** Stylisation Select2 ****/
 
 .select2-container {
     width: 260px !important;
@@ -229,38 +218,38 @@ p {
 /* Bouton principal du select */
 .select2-container--default .select2-selection--single {
     height: 42px !important;
-    border: 1px solid #B8BBC2 !important;
+    border: 1px solid var(--color-gray-border) !important;
     border-radius: 8px !important;
     padding: 6px 18px !important;
     display: flex;
     align-items: center;
-    background-color: #FFFFFF !important;
+    background-color: var(--color-white) !important;
     cursor: pointer;
 }
 
 /* Texte sélectionné */
 .select2-container--default .select2-selection--single .select2-selection__rendered {
-    font-family: 'Space Mono', monospace !important;
+    font-family: var(--font-main) !important;
     font-size: 12px !important;
-    font-weight: 700 !important;
+    font-weight: 500 !important;
+    letter-spacing: 3%;
     text-transform: uppercase !important;
-    color: #000000 !important;
+    color: var(--color-black) !important;
     padding-left: 0 !important;
 }
 
 .select2-container--default.select2-container--open .select2-selection--single {
-    border-color: #0000FF !important; 
+    border-color: var(--color-blue-accent) !important; 
     border-bottom-left-radius: 0 !important; /* coins bas carrés pour coller au dropdown */
     border-bottom-right-radius: 0 !important;
 }
- /* Masquer l'intitulé du filtre quand la liste est ouvert */
+
 .select2-container--default.select2-container--open .select2-selection--single .select2-selection__rendered {
-    opacity: 0 !important; /* Rendu invisible du texte à l'ouverture */
+    opacity: 0 !important;  /* masque l'intitulé du filtre quand la liste est ouverte */
 }
 
-/* Masquer la flèche par défaut de Select2 pour utiliser nos chevrons */
 .select2-container--default .select2-selection--single .select2-selection__arrow b {
-    display: none !important;
+    display: none !important; /* masque la flèche par défaut de Select2 pour utiliser les chevrons */
 }
 
 /* chevrons */
@@ -274,54 +263,45 @@ p {
     background: url('assets/images/chevron-up-s.svg') center center / contain no-repeat !important;
 }
 
-/* Conteneur du menu déroulant (dropdown) */
+/* conteneur du menu déroulant (dropdown) */
 .select2-dropdown {
     border: none !important;
-    border-top: none !important; /* Fusionne avec le bas du champ */
-    border-radius: 0 0 8px 8px !important; /* Arrondi uniquement en bas */
+    border-top: none !important; /* fusionne avec le bas du champ */
+    border-radius: 0 0 8px 8px !important; /* arrondi uniquement en bas */
     overflow: hidden;
-    margin-top: 0 !important; /* Supprime l'espace vide */
+    margin-top: 0 !important;
     box-shadow: 0px 4px 14px rgba(0, 0, 0, 0.05) !important;
 }
 
-/* Options de la liste (base) */
+/* Options de la liste  */
 .select2-container--default .select2-results__option {
-    font-family: 'Space Mono', monospace !important;
+    font-family: var(--font-main) !important;
     font-size: 12px !important;
     padding: 10px 18px !important;
-    color: #000000;
+    color: var(--color-black);
     cursor: pointer;
 }
 
 /* Option sélectionnée (si non survolée) */
 .select2-container--default .select2-results__option[aria-selected="true"] {
-    background-color: #E00000;
-    color: #FFFFFF !important;
+    background-color: var(--color-red);
+    color: var(--color-white) !important;
 }
 
 /* Animation du dégradé de couleur et de la typographie au survol */
 @keyframes filterHoverGradient {
-    0% {
-        background-color: #FFD6D6; 
-        color: #000000;            
-    }
-    50% {
-        background-color: #FE5858; 
-        color: #000000;            
-    }
-    100% {
-        background-color: #E00000; 
-        color: #FFFFFF;            
-    }
+    0% { background-color: #FFD6D6; color: var(--color-black); }
+    50% { background-color: #FE5858; color: var(--color-black); }
+    100% { background-color: var(--color-red); color: var(--color-white); }
 }
 
-/* Application de l'animation au survol des options */
+/* animation au survol des options */
 .select2-container--default .select2-results__option--highlighted[aria-selected] {
     animation: filterHoverGradient 0.4s forwards ease-in-out !important;
 }
 
 
-/* Grille des photos */
+/* Grille photos */
 .photo-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr); /* 2 colonnes de largeur égale */
@@ -343,12 +323,10 @@ p {
 .load-more-btn {
     display: inline-block;
     padding: 8px 100px; 
-    background-color: #D8D8D8; /* Gris clair par défaut */
-    color: #000000;
-    font-family: 'Space Mono', monospace;
+    background-color: var(--color-gray-light);
+    color: var(--color-black);
+    font-family: var(--font-main);
     font-size: 14px;
-    font-weight: 400;
-    text-align: center;
     border: none;
     border-radius: 2px;
     cursor: pointer;
@@ -356,8 +334,8 @@ p {
 }
 
 .load-more-btn:hover {
-    background-color: #000000;
-    color: #FFFFFF;
+    background-color: var(--color-black);
+    color: var(--color-white);
 }
 
 /* MODALE DE CONTACT */
@@ -392,15 +370,14 @@ p {
 
 /* boîte de la modale */
 .modal-content {
-    background-color: white;
+    background-color: var(--color-white);
     width: 100%;
     max-width: 600px;
-    border: 5px solid black;
-    padding: 0;
+    border: 5px solid var(--color-black);
     position: relative;
     margin-top: 25px;
     overflow-y: auto;
-    overflow-x: hidden; 
+    overflow-x: hidden;
 
     /* effet d'élévation + zoom léger */
     transform: translateY(30px) scale(0.95);
@@ -446,14 +423,14 @@ p {
 .modal-body textarea {
     width: 100%;
     padding: 10px 15px;
-    border: 1px solid #D8D8D8;
+    border: 1px solid var(--color-gray-light);
     border-radius: 8px; 
 }
 
 /* bouton */
 .modal-body input[type="submit"] {
-    background-color: #D8D8D8; 
-    color: #000000;
+    background-color: var(--color-gray-light); 
+    color: var(--color-black);
     border: none;
     border-radius: 2px; 
     padding: 12px 0;
@@ -463,8 +440,8 @@ p {
 }
 
 .modal-body input[type="submit"]:hover {
-    background-color: #000000;
-    color: #FFFFFF;
+    background-color: var(--color-black);
+    color: var(--color-white);
     transform: translateY(-2px); /* légère élévation */
     box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
 }
@@ -486,9 +463,9 @@ p {
 .photo-detail-section {
     display: flex;
     justify-content: space-between;
+    align-items: flex-end;
     gap: 20px;
-    border-bottom: 1px solid #000;
-    padding-bottom: 30px;
+    padding-bottom: 0;
 }
 
 .photo-info {
@@ -497,12 +474,14 @@ p {
     flex-direction: column;
     justify-content: flex-end;
     text-transform: uppercase;
+    border-bottom: 1px solid var(--color-black);
+    padding-bottom: 30px;
 }
 
 .photo-info h2 {
     font-size: 66px;
     line-height: 58px;
-    margin-bottom: 20px;
+    padding-right: 60px;
 }
 
 .photo-info ul {
@@ -511,22 +490,25 @@ p {
 }
 
 .photo-info li {
-    font-family: 'Space Mono', monospace;
+    font-family: var(--font-main);
     font-size: 14px;
-    letter-spacing: 0.1em;
+    letter-spacing: 10%;
     text-transform: uppercase;
-    margin-bottom: 12px;
+    padding-top: 20px;
 }
 
 .photo-display {
     width: 50%;
-    height: 70vh; /* adapte la hauteur au viewport */
+    height: auto;
+    display: flex;
+    align-items: flex-end;
 }
 
 .photo-display img {
     width: 100%;
-    height: 100%;
-    object-fit: contain; /* conserve le ratio de l'image sans déformation */
+    height: auto;
+    display: block;
+    object-fit: contain;
 }
 
 /* section 2 : contact & nav */
@@ -535,7 +517,7 @@ p {
     justify-content: space-between;
     align-items: center;
     height: 118px;
-    border-bottom: 1px solid #000;
+    border-bottom: 1px solid var(--color-black);
 }
 
 .contact-text {
@@ -547,17 +529,17 @@ p {
 .contact-text button {
     width: 272px;
     height: 50px;
-    background-color: #D8D8D8;
+    background-color: var(--color-gray-light);
     border: none;
-    font-family: 'Space Mono', monospace;
+    font-family: var(--font-main);
     font-size: 14px;
     cursor: pointer;
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .contact-text button:hover {
-    background-color: #000;
-    color: #FFF;
+    background-color: var(--color-black);
+    color: var(--color-white);
 }
 
 /* Positionnement global de la zone de navigation */
@@ -597,21 +579,11 @@ p {
     display: block;
 }
 
-/* Au survol de la flèche gauche, on affiche la preview de la photo précédente */
-.nav-container:has(.previous-arrow:hover) .previous-preview {
-    opacity: 1;
-    visibility: visible;
-}
-
-/* Au survol de la flèche droite, on affiche la preview de la photo suivante */
+/* Au survol des flèches, on affiche la preview de la photo précédente ou suivante */
+.nav-container:has(.previous-arrow:hover) .previous-preview,
 .nav-container:has(.next-arrow:hover) .next-preview {
     opacity: 1;
     visibility: visible;
-}
-
-/* Solution CSS universelle classique si :has() n'est pas utilisé : */
-.photo-navigation {
-    position: relative;
 }
 
 .nav-arrows {
@@ -627,10 +599,10 @@ p {
     display: inline-block;
     width: 25px;
     text-decoration: none !important;
-    color: #000000 !important;
+    color: var(--color-black) !important;
     text-align: center;
     transition: transform 0.2s ease;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-sec);
 }
 
 .nav-arrows a.nav-arrow:hover {
@@ -663,15 +635,10 @@ p {
     overflow: hidden;
 }
 
-.photo-block .photo-item-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
+.photo-block .photo-item-img,
 .photo-item-img.wp-post-image img {
-    height: 100%;
     width: 100%;
+    height: 100%;
     object-fit: cover;
 }
 
@@ -708,7 +675,6 @@ p {
     background: transparent;
     border: none;
     cursor: pointer;
-    padding: 0;
 }
 
 /* zone d'informations */
@@ -720,10 +686,16 @@ p {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-family: 'Poppins', sans-serif;
-    color: #FFFFFF;
+    font-family: var(--font-sec);
+    color: var(--color-white);
     text-transform: uppercase;
     font-size: 14px;
+}
+
+.photo-block-info .photo-category {
+    letter-spacing: 10%;
+    font-family: var(--font-main);
+    font-weight: 400;
 }
 
 
@@ -849,16 +821,13 @@ p {
     background-size: 22px 22px; 
     border: none;
     background-color: transparent;
-
     width: 27px;
     height: 19px;
     padding: 20px; /* zone de clic agrandie */
     box-sizing: content-box;
-
     position: fixed;
     text-indent: -9999px; /* Masque le texte HTML */
     overflow: hidden;
-    
     top: 80px;  /* 100px - 20px de padding */
     right: 10px; /* 30px - 20px de padding */
     z-index: 101;
@@ -871,10 +840,14 @@ p {
     justify-content: space-between;
     width: 100%;
     margin-top: 10px;
-    color: #FFFFFF;
-    font-family: 'Space Mono', monospace;
+    color: var(--color-white);
+    font-family: var(--font-main);
     font-size: 14px;
     text-transform: uppercase;
+}
+
+.lightbox__category {
+    letter-spacing: 10%;
 }
 
 /* Animation du loader */
@@ -926,7 +899,7 @@ p {
 
     /* changement d'icône vers la croix quand le menu est ouvert */
     .burger-btn.open .burger-icon {
-        content: url('assets/images/burger_btn_close.svg'); /* Remplace le SVG burger par le SVG croix */
+        content: url('assets/images/burger_btn_close.svg'); /* remplace le SVG burger par le SVG croix */
     }
 
     /* menu plein écran rouge */
@@ -936,7 +909,7 @@ p {
         left: 0;
         width: 100vw;
         height: 100vh;
-        background-color: #E00000; 
+        background-color: var(--color-red); 
         display: flex;
         align-items: center;
         justify-content: center;
@@ -958,15 +931,11 @@ p {
         align-items: center;
         justify-content: center;
         gap: 30px;
-        padding: 0;
     }
 
     .nav-menu li a {
-        color: #FFFFFF !important;
-        font-family: 'Space Mono', monospace;
+        color: var(--color-white) !important;
         font-size: 44px;
-        text-transform: uppercase;
-        text-decoration: none;
     }
 
 
@@ -981,20 +950,14 @@ p {
     }
     
     /* empilement vertical des selecteurs de filtres */
-    .photo-filters {
-        flex-direction: column;
-        gap: 8px;
-    }
-
+    .photo-filters,
     .photo-filters-catform {
         flex-direction: column;
         gap: 8px;
     }
 
-
     /* passage de la grille photo à 1 seule colonne */
     .photo-grid {
-        display: grid;
         grid-template-columns: 1fr !important;
         gap: 21px;
         margin: 0 auto;
@@ -1040,16 +1003,18 @@ p {
         flex-direction: column-reverse;
         gap: 20px;
         padding: 0 56px 43px 56px;
-        border-bottom: 1px solid black;
+        border-bottom: 1px solid var(--color-black);
     }
 
     .photo-info {
         width: 100%;
+        border-bottom: none;
+        padding: 0;
     }
 
     .photo-info h2 {
-        font-size: 28px;
-        line-height: 1.2;
+        font-size: 46px;
+        line-height: 48px;
     }
 
     .photo-info ul {
@@ -1070,7 +1035,7 @@ p {
         text-align: center;
         margin-top: 24px;
         padding: 0 28px 24px 28px; 
-        border-bottom: 1px solid black;
+        border-bottom: 1px solid var(--color-black);
     }
 
     .contact-text {
@@ -1079,10 +1044,7 @@ p {
     }
 
     /* les miniatures et les flèches de navigation sont masquées */
-    .nav-arrows {
-        display: none;
-    }
-
+    .nav-arrows,
     .nav-thumbnail-preview {
         display: none !important;
     }
@@ -1106,7 +1068,7 @@ p {
     .site-footer {
         width: 100%;
         height: 208px;
-        border-top: 1px solid black;
+        border-top: 1px solid var(--color-black);
     }
 
     .site-footer .footer-menu {
@@ -1158,10 +1120,7 @@ p {
     }
 
     .hero-header-display {
-        position: relative;
         height: auto;
-        width: 100%;
-        overflow: hidden;
     }
 
     /* ACCUEIL : FILTRES & GRILLE */
@@ -1169,15 +1128,11 @@ p {
         padding: 0 40px;
     }
 
-    .photo-filters {
+    .photo-filters,
+    .photo-filters-catform {
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: space-between;
-        gap: 15px;
-    }
-
-    .photo-filters-catform {
-        flex-direction: row;
         gap: 15px;
     }
 
@@ -1205,7 +1160,7 @@ p {
 
     /* SINGLE PHOTO */
     .photo-detail-section {
-        flex-direction: row; /* Repasse côte à côte */
+        flex-direction: row; /* repasse côte à côte */
         align-items: flex-end;
         justify-content: space-between;
         gap: 30px;
@@ -1240,7 +1195,7 @@ p {
         display: none !important;
     }
 
-    /* Photos apparentées sur 2 colonnes */
+    /* photos apparentées sur 2 colonnes */
     .related-photos-section {
         margin: 60px 0;
     }

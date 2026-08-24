@@ -100,18 +100,24 @@ class Lightbox {
         const refSpan = this.element.querySelector('.lightbox__ref');
         const catSpan = this.element.querySelector('.lightbox__category');
         const loader = document.createElement('img'); // ajout d'un loader pendant le chargement
+        
         loader.classList.add('lightbox__loader');
-        loader.src = '/assets/images/loader.svg'; 
+        
+        // Emplacement dynamique via la variable globale du thème WordPress
+        const themeUrl = (typeof ajax_params !== 'undefined') ? ajax_params.theme_url : '';
+        loader.src = themeUrl ? `${themeUrl}/assets/images/loader.svg` : '/assets/images/loader.svg';
+        
         mediaContainer.innerHTML = '';
         mediaContainer.appendChild(loader);
-        
 
         // Mise à jour des textes d'informations
-        refSpan.textContent = data.ref ? data.ref : '';
+        refSpan.textContent = data.ref || '';
         catSpan.textContent = data.cat ? data.cat.toUpperCase() : '';
 
         image.onload = () => {
-            mediaContainer.removeChild(loader);
+            if (mediaContainer.contains(loader)) {
+                mediaContainer.removeChild(loader);
+            }
             mediaContainer.appendChild(image);
         };
         image.src = data.url;
